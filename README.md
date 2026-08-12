@@ -36,19 +36,48 @@ qualification.
 
 ## Install
 
+One command installs or updates specd to the latest release. No Go toolchain,
+no shell profile edit:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/0xkhdr/specd-cli/main/install.sh | sh
+```
+
+It downloads the published binary for your platform, verifies it against the
+release `SHA256SUMS`, and installs it as `specd` into `/usr/local/bin` when that
+is writable (or `sudo` is passwordless), otherwise `~/.local/bin`. Re-run it to
+update. `SPECD_BIN_DIR` chooses the directory and `SPECD_VERSION` pins a tag:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/0xkhdr/specd-cli/main/install.sh | SPECD_VERSION=0.6.0 sh
+```
+
+`/usr/local/bin` is on the default `PATH` of a non-interactive shell, so an
+agent host finds `specd` there with no configuration. `~/.local/bin` is only
+searched if a shell profile added it; the script says so if it lands there.
+Linux and macOS on amd64 and arm64. On Windows, download the binary from the
+[releases page](https://github.com/0xkhdr/specd-cli/releases).
+
+### With a Go toolchain
+
 Requires Go 1.26 or newer:
 
 ```bash
-go install github.com/0xkhdr/specd-cli/cmd/specd@latest
+GOBIN="$HOME/.local/bin" go install github.com/0xkhdr/specd-cli/cmd/specd@latest
 specd --version
 ```
 
-`go install` writes to `$(go env GOPATH)/bin`. If `specd --version` reports
-`command not found`, that directory is not on your `PATH`:
+`GOBIN` puts the binary in `~/.local/bin`, which is already on `PATH` in most
+default shell profiles. Without it, `go install` writes to
+`$(go env GOPATH)/bin`, which usually is not; if `specd --version` reports
+`command not found`, add that directory yourself:
 
 ```bash
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
+
+A coding agent that was already running when you installed will still report
+`command not found`: agent hosts snapshot `PATH` at launch. Restart the agent.
 
 Or build this checkout:
 

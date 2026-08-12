@@ -105,6 +105,18 @@ help, version, or JSON schema does not match the integration contract. When
 developing this repository, `go run ./cmd/specd --version` removes PATH
 ambiguity.
 
+An agent host that was already running when `specd` was installed will not see
+it: hosts snapshot `PATH` at launch, so a later shell profile edit never reaches
+the subprocesses they spawn. Restart the host after installing.
+
+The install script places `specd` in `/usr/local/bin` when it can, which the
+non-interactive shells an agent host spawns already search, so no profile edit
+is involved:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/0xkhdr/specd-cli/main/install.sh | sh
+```
+
 ## The generated guidance file
 
 `AGENTS.md`, written into the project root, is the instruction set a cold agent

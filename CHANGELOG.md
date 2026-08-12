@@ -10,6 +10,14 @@ This file records what changed; that one records what has been proven.
 
 ## [Unreleased]
 
+### Added
+
+- `install.sh`: one curl command installs or updates specd to the latest
+  release. It resolves the platform binary, verifies it against the release
+  `SHA256SUMS`, and installs it into `/usr/local/bin` when possible, which a
+  non-interactive agent shell already searches without a profile edit.
+  `SPECD_BIN_DIR` and `SPECD_VERSION` override the directory and the tag.
+
 ## [0.6.0] — 2026-08-07
 
 ### Fixed
